@@ -1,0 +1,17 @@
+# Exercice 6 - CacheRedis
+# Lance ce projet avec : docker compose up
+# Docker Compose renvoie une erreur : le volume utilise n'est pas declare.
+
+services:
+  cache:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data  
+   
+
+volumes:
+  redis_data:
